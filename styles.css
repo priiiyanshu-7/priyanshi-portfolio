@@ -339,8 +339,8 @@ h1, h2, h3 { font-weight: 500; }
   .contact__card, .panda-pupil, .hero__bubble, .hero__portrait, .shelf__panda-bubble, .nav.is-floating { transition: none; }
   .shelf__panda img, .shelf__panda img.is-hop, .shelf__panda img.is-peek, .shelf__panda img.is-wiggle, .shelf__heart { animation: none; }
   .chapter__top, .timeline__track { transition: none; opacity: 1; transform: none; clip-path: none; }
-  .hero__tulips, .garden__flower img, .drift, .chapter__plant { animation: none; }
-  .achievement__art, .achievement__pocket::before { transition: none; }
+  .hero__tulips, .garden__flower img, .drift, .chapter__plant, .achievements.is-visible .achievement__img { animation: none; }
+  .achievement__art, .achievement__text { transition: none; opacity: 1; transform: none; }
   .chapter__plant-img, .journey.is-visible .chapter__plant-img, .journey.is-visible .chapter:hover .chapter__plant-img { animation: none; opacity: 1; }
 }
 
@@ -756,64 +756,49 @@ h1, h2, h3 { font-weight: 500; }
 .chapter__plant-img--3 img { left: -362.96%; top: -1112.91%; width: 807.41%; height: 1223.55%; }
 
 /* ---------- Achievements ---------- */
-/* Paper folders with a thumb cut. The illustration sits inside: hidden until the section is revealed,
-   then it peeks out, and slides up on hover or focus. */
-.achievements { gap: 40px; padding: 100px; }
-.achievements__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; width: 100%; }
-.achievement { --room: 156px; --peek: -92px; --lift: -196px; position: relative; display: flex; flex-direction: column; padding-top: var(--room); }
-.achievement__peek {
-  position: absolute; inset: 0;
-  clip-path: inset(-240px -80px 0 -80px); /* free to rise above the folder, cut off at its bottom edge */
-  pointer-events: none;
-}
+.achievements { gap: 80px; padding: 100px; }
+.achievements__grid { display: flex; align-items: flex-start; gap: 52px; width: 100%; }
+.achievement { flex: 1 0 0; min-width: 1px; display: flex; align-items: center; gap: 24px; }
 .achievement__art {
-  position: absolute; left: 50%; top: var(--room);
-  width: 360px; max-width: none;
-  transform: translate(-50%, 0);
-  transition: transform .8s cubic-bezier(.2, .8, .2, 1), filter .5s ease;
+  position: relative; width: 300px; height: 300px; flex-shrink: 0;
+  opacity: 0;
+  transform: translateX(-48px) rotate(-4deg);
+  transition: opacity .7s ease, transform .9s cubic-bezier(.2, .8, .2, 1);
 }
-.achievements.is-visible .achievement__art { transform: translate(-50%, var(--peek)); }
-.achievements:not(.is-settled) .achievement:nth-child(2) .achievement__art { transition-delay: .18s; }
-.achievement:hover .achievement__art,
-.achievement:focus-within .achievement__art,
-.achievements.is-visible .achievement:hover .achievement__art,
-.achievements.is-visible .achievement:focus-within .achievement__art {
-  transform: translate(-50%, var(--lift));
-  filter: drop-shadow(0 16px 18px rgba(141, 101, 82, 0.16));
-  transition-delay: 0s;
+.achievement:nth-child(2) .achievement__art { transform: translateX(48px) rotate(4deg); transition-delay: .18s; }
+.achievement__text {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity .6s ease .35s, transform .7s cubic-bezier(.2, .8, .2, 1) .35s;
 }
-.achievement__pocket { position: relative; z-index: 1; flex: 1 0 auto; display: flex; flex-direction: column; }
-/* the shadow lives on its own layer so the thumb cut stays clean */
-.achievement__pocket::before {
-  content: ""; position: absolute; inset: 0;
-  border-radius: 22px;
-  box-shadow: 0 14px 30px rgba(141, 101, 82, 0.13);
-  transition: box-shadow .4s ease;
+.achievement:nth-child(2) .achievement__text { transition-delay: .53s; }
+.achievements.is-visible .achievement__art,
+.achievements.is-visible .achievement__text { opacity: 1; transform: none; }
+
+/* Once revealed: a slow float, and a lift-and-tilt on hover. */
+.achievements.is-visible .achievement__img {
+  animation: achievement-float 6s ease-in-out var(--float-delay, 0s) infinite;
+  transition: transform .5s cubic-bezier(.34, 1.56, .64, 1), filter .5s ease;
 }
-.achievement:hover .achievement__pocket::before { box-shadow: 0 20px 40px rgba(141, 101, 82, 0.18); }
-.achievement__folder {
-  position: relative;
-  flex: 1 0 auto;
-  min-height: 268px;
-  padding: 44px 36px 32px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 10px;
-  background:
-    radial-gradient(130% 60% at 0% 100%, rgba(244, 146, 113, 0.08), transparent 60%),
-    #fffaf3;
-  border: 1px solid rgba(141, 101, 82, 0.18);
-  border-radius: 22px;
-  -webkit-mask: radial-gradient(circle 28px at 50% 0, transparent 27px, #000 28px);
-  mask: radial-gradient(circle 28px at 50% 0, transparent 27px, #000 28px);
+.achievement:nth-child(2) .achievement__img { --float-delay: -3s; }
+.achievements.is-visible .achievement:hover .achievement__img {
+  animation-play-state: paused;
+  filter: drop-shadow(0 22px 24px rgba(141, 101, 82, 0.22));
 }
-.achievement__title { font-size: 30px; font-weight: 500; line-height: 1.1; color: #000; }
-.achievement__line { font-size: 19px; line-height: 1.45; color: #2a2222; max-width: 26em; }
-.achievement__meta { font-family: var(--sans); font-weight: 500; font-variation-settings: "opsz" 14; font-size: 13.5px; color: #6e6e6e; }
-.achievement__folder .pill { margin-top: auto; }
-.achievement__folder .pill:focus-visible { outline: 2px solid var(--peach); outline-offset: 2px; }
-/* no hover on touch screens: the illustrations rest raised */
-@media (hover: none) {
-  .achievements.is-visible .achievement__art { transform: translate(-50%, var(--lift)); }
+.achievements.is-visible .achievement:hover .achievement__img--patent { transform: translateY(-12px) rotate(-2.5deg) scale(1.03); }
+.achievements.is-visible .achievement:hover .achievement__img--award { transform: translate(-50%, calc(-50% - 12px)) rotate(2.5deg) scale(1.03); }
+@keyframes achievement-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -7px; }
 }
+.achievement__img { position: absolute; overflow: hidden; }
+.achievement__img img { position: absolute; top: 0; height: 100%; max-width: none; }
+.achievement__img--patent { left: 0; top: 5px; width: 300px; height: 290px; }
+.achievement__img--patent img { left: -7.5%; width: 116%; }
+.achievement__img--award { left: 50%; top: calc(50% + 0.5px); transform: translate(-50%, -50%); width: 300px; height: 285px; }
+.achievement__img--award img { left: -6.83%; width: 114%; }
+.achievement__text { flex: 1 0 0; min-width: 1px; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.achievement__title { font-size: 24px; font-weight: 500; width: 100%; }
 .achievements__rule {
   position: absolute;
   left: 100px;
@@ -1293,15 +1278,14 @@ html.is-loading { overflow: hidden; }
   .timeline__plank { position: relative; left: auto; bottom: auto; width: calc(100% + 40px); margin-left: -20px; transform: none; }
   .chapter__top { transition-delay: 0s; }
 
-  /* Achievements: folders stacked; illustrations rest raised (no hover on phones) */
-  .achievements { padding: 64px 20px; gap: 24px; }
-  .achievements__grid { grid-template-columns: 1fr; gap: 36px; }
-  .achievement { --room: 150px; --peek: -140px; --lift: -140px; }
-  .achievement__art { width: min(300px, 84%); }
-  .achievement__folder { min-height: 0; padding: 40px 22px 26px; }
-  .achievement__title { font-size: 26px; }
-  .achievement__line { font-size: 18px; }
-  .achievement__folder .pill { margin-top: 8px; }
+  /* Achievements: stacked and centred */
+  .achievements { padding: 64px 20px; gap: 40px; }
+  .achievements__grid { flex-direction: column; gap: 40px; }
+  .achievement { flex-direction: column; align-items: center; text-align: left; gap: 12px; }
+  .achievement__text { align-items: flex-start; width: 100%; flex: none; }
+  .achievement__title { font-size: 21px; }
+  .achievement__art { transform: translateY(24px); }
+  .achievement:nth-child(2) .achievement__art { transform: translateY(24px); }
   .achievements__rule { left: 20px; width: calc(100% - 40px); }
 
   /* Contact + footer */
