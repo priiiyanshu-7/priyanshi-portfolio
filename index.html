@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,500&family=DM+Sans:opsz,wght@9..40,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=202611061134">
+  <link rel="stylesheet" href="styles.css?v=202612101459">
 </head>
 <body>
   <!-- Page loader: a design-tool selection box gets dragged around the logo. Shown once per session. -->
@@ -354,28 +354,33 @@
       </div>
     </section>
 
-    <!-- Little Achievements -->
+    <!-- Little Achievements: each illustration is tucked inside a paper folder. It peeks out when the
+         section scrolls into view and slides up on hover or keyboard focus. -->
     <section class="section achievements" data-achievements>
       <div class="section__head">
         <h2 class="section__title">Little Achievements</h2>
       </div>
       <div class="achievements__grid">
         <article class="achievement">
-          <div class="achievement__art">
-            <div class="achievement__img achievement__img--patent"><img loading="lazy" src="assets/achievement-patent.png" alt="Framed patent certificate for hand embroidery equipment"></div>
-          </div>
-          <div class="achievement__text">
-            <h3 class="achievement__title">Design for hand embroidery equipment officially registered at the patent office.</h3>
-            <a class="pill" href="https://drive.google.com/file/d/1KZj-nhCp-ltiEXo1RUACihNppRPPNk5c/view" target="_blank" rel="noopener">View <svg class="icon icon--chevron"><use href="#i-chevron"/></svg></a>
+          <div class="achievement__peek" aria-hidden="true"><img class="achievement__art" loading="lazy" src="assets/achievement-patent.png" alt=""></div>
+          <div class="achievement__pocket">
+            <div class="achievement__folder">
+              <h3 class="achievement__title">Registered Design</h3>
+              <p class="achievement__line">My design for hand embroidery equipment is officially registered with the Patent Office, Government of India.</p>
+              <p class="achievement__meta">Design no. 423320-001 · July 2024</p>
+              <a class="pill" href="https://drive.google.com/file/d/1KZj-nhCp-ltiEXo1RUACihNppRPPNk5c/view" target="_blank" rel="noopener">View certificate <svg class="icon icon--chevron"><use href="#i-chevron"/></svg></a>
+            </div>
           </div>
         </article>
         <article class="achievement">
-          <div class="achievement__art">
-            <div class="achievement__img achievement__img--award"><img loading="lazy" src="assets/achievement-award.png" alt="Design award trophy"></div>
-          </div>
-          <div class="achievement__text">
-            <h3 class="achievement__title">Awarded 1st Runner-Up in the Young Designer’s League for excellence in a redesign project</h3>
-            <a class="pill" href="https://drive.google.com/file/d/1xuvIqnw32nWTQb6xh25osMRej5jMOGKD/view" target="_blank" rel="noopener">View <svg class="icon icon--chevron"><use href="#i-chevron"/></svg></a>
+          <div class="achievement__peek" aria-hidden="true"><img class="achievement__art" loading="lazy" src="assets/achievement-award.png" alt=""></div>
+          <div class="achievement__pocket">
+            <div class="achievement__folder">
+              <h3 class="achievement__title">1st Runner-Up</h3>
+              <p class="achievement__line">Recognised at the Young Designer’s League 2024, in the UX Design category, for a redesign project.</p>
+              <p class="achievement__meta">MIT Institute of Design, Indore · December 2024</p>
+              <a class="pill" href="https://drive.google.com/file/d/1xuvIqnw32nWTQb6xh25osMRej5jMOGKD/view" target="_blank" rel="noopener">View certificate <svg class="icon icon--chevron"><use href="#i-chevron"/></svg></a>
+            </div>
           </div>
         </article>
       </div>
@@ -419,7 +424,6 @@
 
       <div class="footer">
         <p class="footer__copy">©&nbsp; 2026&nbsp; Priyanshi&nbsp; Chikhale</p>
-        <p class="footer__tag">UX designer crafting clean &amp; modern designs</p>
         <button class="footer__top" type="button" data-back-to-top>BACK TO TOP <svg class="icon icon--up"><use href="#i-chevron-up"/></svg></button>
       </div>
 
@@ -431,6 +435,6 @@
   <!-- Butterfly that flutters after the cursor (mouse only). -->
   <div class="cursor-butterfly" data-cursor-butterfly aria-hidden="true"><img loading="lazy" src="assets/butterfly-2.png" alt=""></div>
 
-  <script src="script.js?v=202611061134"></script>
+  <script src="script.js?v=202612101459"></script>
 </body>
 </html>

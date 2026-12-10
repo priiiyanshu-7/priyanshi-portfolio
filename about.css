@@ -3,13 +3,13 @@
 .about-top { position: relative; width: 100%; overflow: hidden; }
 .about-intro {
   width: 100%; max-width: 1440px; margin: 0 auto;
-  padding: 24px 100px 8px;
-  display: flex; flex-direction: column; gap: 10px;
+  padding: 36px 100px 0;
+  display: flex; flex-direction: column; gap: 12px;
 }
-.about-intro__eyebrow { font-size: 13px; letter-spacing: .18em; text-transform: uppercase; color: var(--peach); font-weight: 500; }
 .about-intro__title { font-size: 64px; font-weight: 500; line-height: 1.05; }
 .about-intro__title em { font-style: italic; color: var(--peach); }
 .about-intro__sub { font-size: 22px; color: #2a2222; }
+.about-intro__sub span { color: var(--rust); font-style: italic; }
 
 /* ---------- Library (stage + shelf) ---------- */
 .library {
@@ -107,7 +107,6 @@
 .cover__strip { position: absolute; top: 0; bottom: 0; }
 .cover__strip--l { left: 0; width: 12px; background: #ad6671; }
 .cover__strip--r { right: 0; width: 6px; background: #d2acb1; }
-.cover__kicker { position: absolute; top: 26px; left: 0; right: 0; font-size: 12px; letter-spacing: .22em; font-weight: 500; opacity: .9; }
 .cover__logo { width: 130px; filter: brightness(0) invert(1); margin-bottom: 6px; opacity: .95; }
 .cover__title { font-size: 62px; font-weight: 500; line-height: 1; }
 .cover__sub { font-size: 18px; font-style: italic; margin-top: 10px; opacity: .92; }
@@ -121,7 +120,6 @@
 .bookplate__line { font-size: 16px; color: #8d6552; }
 
 /* ---------- Page content ---------- */
-.chapter__kicker { font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--peach); font-weight: 500; margin-bottom: 10px; }
 .chapter__title { font-size: 31px; font-weight: 500; line-height: 1.1; margin-bottom: 16px; }
 .chapter__body { font-size: 15.5px; line-height: 1.5; margin-bottom: 12px; }
 .chapter__foot { position: absolute; top: 16px; right: 24px; font-size: 12px; color: #8d6552; }
@@ -251,7 +249,6 @@
   .library.is-open .controls { display: none; }
   .about-footer { padding: 24px 20px 32px; }
   .footer { flex-direction: column; align-items: center; gap: 12px; text-align: center; }
-  .footer__tag { position: static; white-space: normal; }
 }
 @media (prefers-reduced-motion: reduce) {
   .stage, .sheet, .cover, .tabs, .side { transition: none; }
